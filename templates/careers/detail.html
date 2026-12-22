@@ -21,6 +21,13 @@
         <div><dt>Salary</dt><dd>{{ job.salary_display }}</dd></div>
         {% if job.closing_date %}<div><dt>Apply by</dt><dd>{{ job.closing_date|date:"j F Y" }}</dd></div>{% endif %}
       </dl>
+      {% if site.whatsapp_url %}
+      <div class="actions">
+        <a class="btn" href="{{ site.whatsapp_url }}" rel="noopener">Join our WhatsApp group to apply</a>
+      </div>
+      <p class="small muted">Our team will ask for your resume and documents in the group. Share them only in a private chat with our team, never in the group.</p>
+      {% endif %}
+      <p class="small muted">Or apply through this website:</p>
       <div class="actions">
         {% if applied %}
           <a class="btn btn--line" href="{% url 'accounts:profile' %}">You have applied. View status</a>

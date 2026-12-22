@@ -614,6 +614,12 @@ class ContactDetailsTests(Base):
         for path in ("/", "/contact/"):
             self.assertIn(f'href="{link}"', Client().get(path).content.decode(), path)
 
+    def test_job_pages_send_people_to_the_whatsapp_group(self):
+        job = JobListing.objects.public().first()
+        html = Client().get(job.get_absolute_url()).content.decode()
+        self.assertIn("Join our WhatsApp group to apply", html)
+        self.assertIn("never in the group", html)
+
     def test_phone_numbers_split_on_commas(self):
         from core.models import SiteSettings
 

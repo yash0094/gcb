@@ -5,7 +5,9 @@ written as "to be confirmed" or left blank, never guessed. All six are outside I
 published until GCB enters its MEA Recruiting Agent registration number in Site settings.
 """
 
-CONTACT = "Call 8722375898 or 9035191643 to apply. Never pay anyone for a job offer."
+WHATSAPP = "https://chat.whatsapp.com/FYB9rg6L4mb34NFLfg4Kj1"
+CONTACT = ("Join our WhatsApp group to apply: " + WHATSAPP + ". Our team will ask for your resume and documents. "
+           "Share them only in a private chat with our team, never in the group. Never pay anyone for a job offer.")
 STEEL = "Steel manufacturing company (name to be confirmed)"
 TO_CONFIRM = "To be confirmed"
 NOT_STATED = "Pay was not stated in the advertisement. Ask us before you apply."
