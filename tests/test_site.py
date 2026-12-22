@@ -609,6 +609,11 @@ class ContactDetailsTests(Base):
                 self.assertIn(f'href="tel:{number}"', html, path)
                 self.assertIn(f">{number}</a>", html, path)
 
+    def test_whatsapp_group_link_on_contact_and_footer(self):
+        link = "https://chat.whatsapp.com/FYB9rg6L4mb34NFLfg4Kj1"
+        for path in ("/", "/contact/"):
+            self.assertIn(f'href="{link}"', Client().get(path).content.decode(), path)
+
     def test_phone_numbers_split_on_commas(self):
         from core.models import SiteSettings
 

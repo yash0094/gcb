@@ -16,6 +16,7 @@ class SiteSettings(models.Model):
     office_hours = models.CharField(max_length=120, blank=True)
     linkedin_url = models.URLField(blank=True)
     instagram_url = models.URLField(blank=True)
+    whatsapp_url = models.URLField("WhatsApp group invite link", blank=True)
 
     hero_heading = models.CharField(max_length=120, default="Live your dreams with career.")
     hero_statement = models.TextField(

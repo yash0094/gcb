@@ -11,7 +11,10 @@ class Command(BaseCommand):
     help = "Load services, destinations, articles, FAQs, policy drafts and staff roles."
 
     def handle(self, *args, **options):
-        SiteSettings.objects.get_or_create(pk=1, defaults={"phone": "8722375898, 9035191643"})
+        SiteSettings.objects.get_or_create(pk=1, defaults={
+            "phone": "8722375898, 9035191643",
+            "whatsapp_url": "https://chat.whatsapp.com/FYB9rg6L4mb34NFLfg4Kj1",
+        })
         for order, data in enumerate(SERVICES, 1):
             Service.objects.get_or_create(key=data["key"], defaults={**data, "order": order})
         for order, data in enumerate(DESTINATIONS, 1):
