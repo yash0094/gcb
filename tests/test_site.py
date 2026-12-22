@@ -612,6 +612,10 @@ class ContactDetailsTests(Base):
             html = Client().get(path).content.decode()
             self.assertIn('href="mailto:globalcareerbereau@gmail.com"', html, path)
 
+    def test_instagram_link_in_footer(self):
+        html = Client().get("/").content.decode()
+        self.assertIn('href="https://www.instagram.com/global.career.bereau"', html)
+
     def test_whatsapp_group_link_on_contact_and_footer(self):
         link = "https://chat.whatsapp.com/FYB9rg6L4mb34NFLfg4Kj1"
         for path in ("/", "/contact/"):
