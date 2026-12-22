@@ -75,8 +75,6 @@ class JobListing(models.Model):
         default="Apply through this page with your resume. Never pay anyone in exchange for a job offer.",
     )
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.DRAFT)
-    is_demo = models.BooleanField("demonstration data", default=False,
-                                  help_text="Clearly labels the listing as not a real vacancy.")
     closing_date = models.DateField(null=True, blank=True)
     published_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -94,7 +92,7 @@ class JobListing(models.Model):
         errors = {}
         if self.salary_min and self.salary_max and self.salary_min > self.salary_max:
             errors["salary_max"] = "Maximum salary is lower than the minimum."
-        if (self.status == self.Status.PUBLISHED and not self.is_demo and self.country
+        if (self.status == self.Status.PUBLISHED and self.country
                 and not is_india(self.country) and not SiteSettings.load().mea_rc_number):
             errors["status"] = (
                 "Jobs outside India cannot be published until the MEA Recruiting Agent registration number "

@@ -1,7 +1,7 @@
 <ul class="rows">
   {% for job in jobs %}
     <li>
-      <h3><a href="{{ job.get_absolute_url }}">{{ job.title }}</a> {% if job.is_demo %}<span class="badge">Demonstration listing</span>{% endif %}</h3>
+      <h3><a href="{{ job.get_absolute_url }}">{{ job.title }}</a></h3>
       <p>{{ job.employer_name }}</p>
       <div class="meta">
         <span>{{ job.city }}, {{ job.country }}</span>

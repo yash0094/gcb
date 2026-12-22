@@ -1,7 +1,6 @@
 {% extends "base.html" %}
 {% block title %}{{ job.title }} in {{ job.city }} | Global Career Bureau{% endblock %}
 {% block description %}{{ job.title }} at {{ job.employer_name }}, {{ job.city }}. {{ job.get_job_type_display }}, {{ job.experience_requirement }}.{% endblock %}
-{% block robots %}{% if job.is_demo %}<meta name="robots" content="noindex">{% endif %}{% endblock %}
 {% block content %}
 <section class="banner">
   <div class="wrap">
@@ -13,7 +12,6 @@
 <section class="section">
   <div class="wrap split">
     <div>
-      {% if job.is_demo %}<p class="alert alert--warning">Demonstration listing. This is sample data, not a real vacancy.</p>{% endif %}
       <dl class="facts">
         <div><dt>Employer</dt><dd>{{ job.employer_name }}</dd></div>
         <div><dt>Location</dt><dd>{{ job.city }}, {{ job.country }}</dd></div>
@@ -26,8 +24,6 @@
       <div class="actions">
         {% if applied %}
           <a class="btn btn--line" href="{% url 'accounts:profile' %}">You have applied. View status</a>
-        {% elif not can_apply %}
-          <p class="muted">Applications are closed for demonstration listings.</p>
         {% elif user.is_authenticated and user.role == "candidate" %}
           <a class="btn btn--gold" href="{% url 'careers:apply' job.pk %}">Apply for this job</a>
         {% elif user.is_authenticated %}

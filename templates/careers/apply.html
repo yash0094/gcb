@@ -6,7 +6,6 @@
   <div class="wrap narrow">
     <h1>Apply for {{ job.title }}</h1>
     <p class="muted">{{ job.employer_name }}, {{ job.city }}</p>
-    {% if job.is_demo %}<p class="alert alert--warning">Demonstration listing. No employer will review this.</p>{% endif %}
     <form class="form" method="post" enctype="multipart/form-data" novalidate>
       {% csrf_token %}{% include "partials/form_fields.html" %}
       <div class="actions">

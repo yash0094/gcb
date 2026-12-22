@@ -27,7 +27,7 @@
         </nav>
       {% endif %}
     {% else %}
-      <p class="empty">No openings match these filters. Remove one or two, or <a href="{% url 'accounts:register_candidate' %}">create a profile</a> for later.</p>
+      <p class="empty">{% if query %}No openings match these filters. Remove one or two, or{% else %}No openings are listed right now. You can{% endif %} <a href="{% url 'accounts:register_candidate' %}">create a profile</a> for later.</p>
     {% endif %}
   </div>
 </section>

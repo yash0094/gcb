@@ -45,7 +45,7 @@ class Jobs(BaseSitemap):
     changefreq = "daily"
 
     def items(self):
-        return JobListing.objects.public().filter(is_demo=False)
+        return JobListing.objects.public()
 
 
 SITEMAPS = {"pages": StaticPages, "articles": Articles, "destinations": Destinations, "jobs": Jobs}

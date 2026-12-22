@@ -8,8 +8,6 @@
 2. Open a terminal in this folder and type: `pip install -r requirements.txt`
 3. Type: `python start.py`, create your admin login, then open http://127.0.0.1:8000
 
-The sample jobs are clearly marked "Demonstration listing". They are not real.
-
 ## Daily work in the admin panel (/admin/)
 
 | Task | Where |
@@ -34,7 +32,6 @@ Recruiter, Counsellor, Enquiry desk or Content editor.
 - [ ] Overseas jobs: get India's MEA Recruiting Agent registration first, then enter the number.
 - [ ] Set up email (see `.env.example`).
 - [ ] Use paid hosting with a persistent disk, so resumes are not lost.
-- [ ] Remove sample jobs: `python manage.py seed_demo --remove`
 - [ ] Add virus scanning for uploaded files, or scan each resume before opening it.
 - [ ] Set up daily backups of the database and the data folder.
 - [ ] Once a month: `python manage.py purge_old_data` (preview), then add `--apply`.

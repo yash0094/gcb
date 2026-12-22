@@ -10,8 +10,8 @@ from .models import Application, JobListing
 
 @admin.register(JobListing)
 class JobListingAdmin(admin.ModelAdmin):
-    list_display = ("title", "employer_name", "city", "country", "industry", "status", "is_demo", "published_at")
-    list_filter = ("status", "is_demo", "industry", "job_type", "work_mode")
+    list_display = ("title", "employer_name", "city", "country", "industry", "status", "published_at")
+    list_filter = ("status", "industry", "job_type", "work_mode")
     search_fields = ("title", "employer_name", "city", "country")
     readonly_fields = ("published_at", "created_at", "updated_at")
     actions = ["publish", "close"]

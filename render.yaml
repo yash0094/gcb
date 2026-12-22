@@ -2,7 +2,7 @@
 #   * free web services forget uploaded files after a restart or redeploy
 #   * free databases expire after 30 days
 #   * free services cannot send SMTP email
-# For real use: remove SITE_PREVIEW and the seed_demo line, change both plans to paid ones, add a disk mounted at /var/data and set DATA_DIR=/var/data.
+# For real use: remove SITE_PREVIEW, change both plans to paid ones, add a disk mounted at /var/data and set DATA_DIR=/var/data.
 databases:
   - name: gcb-db
     plan: free
@@ -19,7 +19,6 @@ services:
       python manage.py collectstatic --noinput &&
       python manage.py migrate &&
       python manage.py seed &&
-      python manage.py seed_demo --force &&
       python manage.py ensure_admin
     startCommand: gunicorn config.wsgi --workers 2 --timeout 60
     healthCheckPath: /robots.txt

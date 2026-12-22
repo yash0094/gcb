@@ -51,11 +51,34 @@ class Links(HTMLParser):
             self.links.add(attrs["action"])
 
 
+# Made-up jobs for these tests only. They live in the temporary test database, never on the site.
+# industry, title, city, type, mode, level, salary (INR a year, or None)
+SAMPLES = [
+    ("it", "Software Developer", "Bengaluru", "full_time", "hybrid", "entry", (400000, 600000)),
+    ("finance", "Financial Analyst", "Mumbai", "full_time", "onsite", "mid", (900000, 1300000)),
+    ("engineering", "Mechanical Design Engineer", "Pune", "full_time", "onsite", "mid", (700000, 1000000)),
+    ("healthcare", "Staff Nurse", "Chennai", "full_time", "onsite", "entry", None),
+    ("management", "Project Manager", "Hyderabad", "full_time", "hybrid", "senior", (1800000, 2400000)),
+    ("marketing", "Digital Marketing Executive", "Bengaluru", "full_time", "remote", "entry", (350000, 500000)),
+    ("sales", "Business Development Manager", "Delhi", "full_time", "hybrid", "mid", None),
+    ("hospitality", "Guest Relations Associate", "Goa", "temporary", "onsite", "entry", (300000, 380000)),
+    ("education", "Academic Coordinator", "Mysuru", "full_time", "onsite", "mid", (500000, 700000)),
+    ("administration", "Office Administrator", "Kochi", "part_time", "onsite", "entry", None),
+    ("design", "Product Design Intern", "Bengaluru", "internship", "remote", "entry", (180000, 240000)),
+    ("operations", "Operations Lead", "Ahmedabad", "contract", "onsite", "lead", (2000000, 2800000)),
+]
+
+
 class Base(TestCase):
     @classmethod
     def setUpTestData(cls):
         call_command("seed", stdout=io.StringIO())
-        call_command("seed_demo", force=True, stdout=io.StringIO())
+        for industry, title, city, job_type, mode, level, salary in SAMPLES:
+            JobListing.objects.create(
+                title=title, employer_name="Test Employer", industry=industry, city=city, job_type=job_type,
+                work_mode=mode, experience_level=level, experience_requirement=level,
+                salary_min=salary[0] if salary else None, salary_max=salary[1] if salary else None,
+                description="Test description.", requirements="Test requirement", status="published")
 
     def setUp(self):
         cache.clear()
@@ -216,18 +239,18 @@ class JobTests(Base):
             self.assertEqual(Client().get(job.get_absolute_url()).status_code, 404, job.title)
             self.assertNotIn(job.title, self.titles())
 
-    def test_structured_data_never_for_demo(self):
-        demo = JobListing.objects.filter(is_demo=True).first()
-        self.assertNotIn("JobPosting", Client().get(demo.get_absolute_url()).content.decode())
+    def test_job_has_structured_data(self):
         real = self.make_job()
         self.assertIn("JobPosting", Client().get(real.get_absolute_url()).content.decode())
 
-    def test_demo_listing_cannot_be_applied_to_on_live_site(self):
-        demo = JobListing.objects.filter(is_demo=True).first()
-        client = self.client_for(self.make_user("c@example.com"))
-        self.assertEqual(client.get(reverse("careers:apply", args=[demo.pk])).status_code, 404)
-        with override_settings(ALLOW_DEMO_APPLICATIONS=True):
-            self.assertEqual(client.get(reverse("careers:apply", args=[demo.pk])).status_code, 200)
+    def test_new_site_has_no_job_listings(self):
+        JobListing.objects.all().delete()
+        call_command("seed", stdout=io.StringIO())
+        self.assertFalse(JobListing.objects.exists())
+        html = Client().get("/careers/").content.decode()
+        self.assertIn("No openings are listed right now", html)
+        self.assertNotIn("match these filters", html)
+        self.assertIn("No vacancies are open right now", Client().get("/").content.decode())
 
     def test_overseas_job_needs_mea_registration(self):
         job = self.make_job(title="Abroad", country="United Arab Emirates", status="pending")

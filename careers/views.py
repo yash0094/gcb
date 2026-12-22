@@ -1,11 +1,9 @@
-from django.conf import settings
 from django.contrib import messages
 from django.core.files.base import ContentFile
 from django.core.paginator import Paginator
 from django.db import IntegrityError, transaction
 from django.db.models import BigIntegerField, Case, F, Q, Value, When
 from django.db.models.functions import Cast, Coalesce
-from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
@@ -71,27 +69,23 @@ def _public_job(pk):
 
 def job_detail(request, slug, pk):
     job = _public_job(pk)
-    structured = None
-    if not job.is_demo:  # never tell search engines that sample data is a real vacancy
-        data = {
-            "@context": "https://schema.org", "@type": "JobPosting", "title": job.title,
-            "description": job.description, "datePosted": (job.published_at or timezone.now()).date().isoformat(),
-            "validThrough": job.valid_through.isoformat(),
-            "hiringOrganization": {"@type": "Organization", "name": job.employer_name},
-            "jobLocation": {"@type": "Place", "address": {
-                "@type": "PostalAddress", "addressLocality": job.city, "addressCountry": job.country}},
-            "employmentType": {"full_time": "FULL_TIME", "part_time": "PART_TIME", "contract": "CONTRACTOR",
-                               "internship": "INTERN", "temporary": "TEMPORARY"}[job.job_type],
-        }
-        if job.work_mode == "remote":
-            data["jobLocationType"] = "TELECOMMUTE"
-            data["applicantLocationRequirements"] = {"@type": "Country", "name": job.country}
-        structured = json_ld(data)
+    data = {
+        "@context": "https://schema.org", "@type": "JobPosting", "title": job.title,
+        "description": job.description, "datePosted": (job.published_at or timezone.now()).date().isoformat(),
+        "validThrough": job.valid_through.isoformat(),
+        "hiringOrganization": {"@type": "Organization", "name": job.employer_name},
+        "jobLocation": {"@type": "Place", "address": {
+            "@type": "PostalAddress", "addressLocality": job.city, "addressCountry": job.country}},
+        "employmentType": {"full_time": "FULL_TIME", "part_time": "PART_TIME", "contract": "CONTRACTOR",
+                           "internship": "INTERN", "temporary": "TEMPORARY"}[job.job_type],
+    }
+    if job.work_mode == "remote":
+        data["jobLocationType"] = "TELECOMMUTE"
+        data["applicantLocationRequirements"] = {"@type": "Country", "name": job.country}
     applied = (request.user.is_authenticated
                and Application.objects.filter(job=job, candidate=request.user).exists())
     return render(request, "careers/detail.html", {
-        "job": job, "applied": applied, "structured_data": structured,
-        "can_apply": not job.is_demo or settings.ALLOW_DEMO_APPLICATIONS,
+        "job": job, "applied": applied, "structured_data": json_ld(data),
     })
 
 
@@ -99,8 +93,6 @@ def job_detail(request, slug, pk):
 @rate_limit("apply", limit=20)
 def apply(request, pk):
     job = _public_job(pk)
-    if job.is_demo and not settings.ALLOW_DEMO_APPLICATIONS:
-        raise Http404
     if Application.objects.filter(job=job, candidate=request.user).exists():
         messages.info(request, "You have already applied for this position.")
         return redirect("accounts:profile")

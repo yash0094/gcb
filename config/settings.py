@@ -169,9 +169,6 @@ FORM_MIN_SECONDS = 0 if TESTING else 2
 # A preview site is hidden from search engines and tells visitors not to enter real details.
 PREVIEW = env_bool("SITE_PREVIEW", False)
 
-# Demonstration job listings can be applied to only while testing, never on a live site by default.
-ALLOW_DEMO_APPLICATIONS = env_bool("ALLOW_DEMO_APPLICATIONS", DEBUG)
-
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,

@@ -15,7 +15,6 @@ def manage(*args):
 
 manage("migrate")
 manage("seed")
-manage("seed_demo")
 
 has_admin = subprocess.run(
     [sys.executable, "-c",
