@@ -2,7 +2,7 @@ from django.contrib import messages
 from django.core.files.base import ContentFile
 from django.core.paginator import Paginator
 from django.db import IntegrityError, transaction
-from django.db.models import BigIntegerField, Case, F, Q, Value, When
+from django.db.models import BigIntegerField, Case, Count, F, Q, Value, When
 from django.db.models.functions import Cast, Coalesce
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
@@ -58,8 +58,12 @@ def job_list(request):
     page = Paginator(jobs, 10).get_page(request.GET.get("page"))
     query = request.GET.copy()
     query.pop("page", None)
+    # Only categories with openings are shown, so nobody clicks into an empty page.
+    totals = dict(JobListing.objects.public().values_list("industry").annotate(total=Count("id")))
+    categories = [(key, label, totals[key]) for key, label in INDUSTRIES if key in totals]
     return render(request, "careers/list.html", {
         "form": form, "page": page, "query": query.urlencode(), "industries": INDUSTRIES,
+        "categories": categories, "current_industry": request.GET.get("industry", ""),
     })
 
 

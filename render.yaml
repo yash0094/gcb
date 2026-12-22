@@ -19,6 +19,7 @@ services:
       python manage.py collectstatic --noinput &&
       python manage.py migrate &&
       python manage.py seed &&
+      python manage.py add_listings &&
       python manage.py ensure_admin
     startCommand: gunicorn config.wsgi --workers 2 --timeout 60
     healthCheckPath: /robots.txt

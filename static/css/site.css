@@ -270,3 +270,9 @@ th { font-weight: 600; }
 .preview-note { margin: 0; max-width: none; padding: .55rem var(--gutter); background: var(--royal); color: var(--white); text-align: center; font-size: .85rem; font-weight: 600; }
 
 .footer__logo { display: block; width: min(16rem, 100%); height: auto; margin-bottom: 1rem; }
+
+.categories { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 1rem; }
+.categories a { display: flex; flex-direction: column; gap: .35rem; height: 100%; padding: 1.25rem 1.35rem; background: var(--white); border: 1px solid var(--line); border-top: 3px solid var(--royal); color: var(--navy); text-decoration: none; }
+.categories a:hover, .categories a[aria-current="true"] { background: #eef2f8; border-color: var(--royal); }
+.categories strong { font-family: var(--serif); font-weight: 420; font-size: 1.2rem; line-height: 1.25; }
+.categories span { font-size: .9rem; color: var(--slate); }

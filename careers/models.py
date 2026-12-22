@@ -13,10 +13,12 @@ from accounts.models import EmployerProfile, User, private_storage, resume_path
 from core.models import SiteSettings
 
 INDUSTRIES = [
-    ("it", "Information Technology"), ("finance", "Finance and Banking"), ("engineering", "Engineering"),
+    ("finance", "Accounts, finance and banking"), ("customer_service", "Customer service and call centre"),
+    ("hospitality", "Hospitality and food service"), ("safety", "Safety, health and environment"),
+    ("it", "Information technology"), ("engineering", "Engineering and oil and gas"),
     ("healthcare", "Healthcare"), ("management", "Management"), ("marketing", "Marketing"),
-    ("sales", "Sales"), ("hospitality", "Hospitality"), ("education", "Education"),
-    ("administration", "Administration"), ("design", "Design and Creative"), ("operations", "Operations"),
+    ("sales", "Sales"), ("education", "Education"), ("administration", "Administration"),
+    ("design", "Design and creative"), ("operations", "Operations"),
 ]
 JOB_TYPES = [
     ("full_time", "Full-time"), ("part_time", "Part-time"), ("contract", "Contract"),

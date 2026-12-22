@@ -8,6 +8,12 @@
 2. Open a terminal in this folder and type: `pip install -r requirements.txt`
 3. Type: `python start.py`, create your admin login, then open http://127.0.0.1:8000
 
+The six advertised jobs are added as **pending review**, so visitors cannot see them yet. In the admin panel, for each one:
+
+1. Enter the real employer name and check the employer.
+2. Enter the MEA Recruiting Agent (RC) number in Site settings. All six jobs are outside India, so they cannot be published without it.
+3. Fill in any missing city, pay and employment terms, then tick the job and choose "Approve and publish".
+
 ## Daily work in the admin panel (/admin/)
 
 | Task | Where |

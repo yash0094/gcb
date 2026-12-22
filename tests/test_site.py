@@ -616,3 +616,21 @@ class ContactDetailsTests(Base):
         self.assertEqual(site.phone_numbers, ["8722375898", "9035191643"])
         self.assertEqual(SiteSettings(phone="").phone_numbers, [])
 
+
+class ListingTests(JobTests):
+    def test_advertised_listings_stay_pending_until_approved(self):
+        call_command("add_listings", stdout=io.StringIO())
+        call_command("add_listings", stdout=io.StringIO())
+        self.assertEqual(JobListing.objects.filter(status="pending").count(), 6)
+        self.assertNotIn("Junior Accountant", self.titles(q="junior accountant"))
+        self.assertFalse(JobListing.objects.filter(status="published", title="Junior Accountant").exists())
+
+    def test_categories_list_only_open_categories(self):
+        categories = Client().get("/careers/").context["categories"]
+        self.assertEqual(sum(total for _, _, total in categories), JobListing.objects.public().count())
+        self.assertTrue(all(total > 0 for _, _, total in categories))
+
+    def test_category_card_marks_current_and_filters(self):
+        html = Client().get("/careers/", {"industry": "healthcare"}).content.decode()
+        self.assertIn('aria-current="true"', html)
+        self.assertEqual(self.titles(industry="healthcare"), {"Staff Nurse"})

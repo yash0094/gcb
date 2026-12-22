@@ -6,6 +6,20 @@
 <section class="banner">
   <div class="wrap"><h1>Find the Opportunity That Moves You Forward.</h1></div>
 </section>
+{% if categories %}
+<section class="section section--tight">
+  <div class="wrap">
+    <h2>Browse by category</h2>
+    <ul class="categories">
+      {% for key, label, total in categories %}
+        <li><a href="{% url 'careers:list' %}?industry={{ key }}"{% if key == current_industry %} aria-current="true"{% endif %}>
+          <strong>{{ label }}</strong><span>{{ total }} opening{{ total|pluralize }}</span>
+        </a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
 <section class="section section--tight section--white">
   <div class="wrap">
     <form class="search" method="get" action="{% url 'careers:list' %}">
