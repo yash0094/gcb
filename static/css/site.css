@@ -276,3 +276,6 @@ th { font-weight: 600; }
 .categories a:hover, .categories a[aria-current="true"] { background: #eef2f8; border-color: var(--royal); }
 .categories strong { font-family: var(--serif); font-weight: 420; font-size: 1.2rem; line-height: 1.25; }
 .categories span { font-size: .9rem; color: var(--slate); }
+
+/* Long links wrap on small screens */
+p, li, a { overflow-wrap: anywhere; }
