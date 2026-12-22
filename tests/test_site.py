@@ -301,7 +301,7 @@ class ApplicationTests(Base):
         self.assertRedirects(response, "/account/profile/")
         application = Application.objects.get()
         self.assertNotIn("cv", application.resume.name)  # random name on disk
-        self.assertEqual(len(mail.outbox), 2)  # candidate and employer; no staff address configured
+        self.assertEqual(len(mail.outbox), 3)  # candidate, employer and staff (contact email)
         resume_url = reverse("accounts:application_resume", args=[application.pk])
 
         self.assertEqual(Client().get(resume_url).status_code, 302)
