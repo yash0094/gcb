@@ -54,7 +54,7 @@ def home(request):
         "services": Service.objects.filter(is_published=True),
         "search_form": JobSearchForm(),
         "industries": INDUSTRIES,
-        "jobs": JobListing.objects.public()[:3],
+        "jobs": JobListing.objects.public()[:6],
         "destinations": Destination.objects.filter(is_published=True),
         "articles": Article.objects.published()[:3],
         "why_points": WHY_POINTS,

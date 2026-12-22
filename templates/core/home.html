@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load gcb %}
-{% block title %}Global Career Bureau | Live Your Dreams With Career{% endblock %}
-{% block description %}Global Career Bureau: career consultancy, job placement, education consultancy, career counselling, corporate recruitment and global career opportunities.{% endblock %}
+{% block title %}Find a job | Global Career Bureau{% endblock %}
+{% block description %}Global Career Bureau: browse job openings, join our WhatsApp group for new openings, and get career support. We never guarantee jobs, salaries or visas.{% endblock %}
 
 {% block content %}
 <section class="hero" aria-labelledby="hero-title">
@@ -11,33 +11,62 @@
     <h1 id="hero-title">{{ site.hero_heading }}</h1>
     <p>{{ site.hero_statement }}</p>
     <div class="actions">
-      <a class="btn btn--gold" href="#services">Explore opportunities</a>
-      <a class="btn btn--line" href="{% url 'enquiries:book' %}">Book a consultation</a>
+      <a class="btn btn--gold" href="#jobs">Browse jobs</a>
+      {% if site.whatsapp_url %}<a class="btn btn--line" href="{{ site.whatsapp_url }}" rel="noopener">Join WhatsApp group</a>{% endif %}
     </div>
   </div>
   <div class="wrap">
     <ul class="paths">
       <li><a href="{% url 'careers:list' %}"><strong>I am looking for work</strong><span>Search openings and apply</span></a></li>
-      <li><a href="{% url 'content:education' %}"><strong>I am planning my studies</strong><span>Courses, universities and destinations</span></a></li>
       <li><a href="{% url 'enquiries:employer' %}"><strong>I am hiring</strong><span>Tell us who you need</span></a></li>
+      <li><a href="{% url 'content:education' %}"><strong>I am planning my studies</strong><span>Courses, universities and destinations</span></a></li>
     </ul>
   </div>
 </section>
 
-<section class="section" aria-labelledby="intro-title">
+<section class="section section--navy" id="jobs" aria-labelledby="jobs-title">
+  <div class="wrap">
+    <div class="head-row"><h2 id="jobs-title">Search open jobs</h2><a class="textlink" href="{% url 'careers:list' %}">View all jobs</a></div>
+    <form class="search" method="get" action="{% url 'careers:list' %}">
+      {% include "partials/search_fields.html" with form=search_form %}
+    </form>
+    <ul class="linklist" aria-label="Job categories">
+      {% for key, label in industries %}<li><a href="{% url 'careers:list' %}?industry={{ key }}">{{ label }}</a></li>{% endfor %}
+    </ul>
+    <div class="section--tight">
+      {% if jobs %}
+        <div class="head-row"><h3>Latest jobs</h3></div>
+        {% include "partials/job_rows.html" %}
+      {% else %}
+        <p class="empty">No openings are published right now. {% if site.whatsapp_url %}<a href="{{ site.whatsapp_url }}" rel="noopener">Join our WhatsApp group</a> to hear about new openings first.{% else %}<a href="{% url 'accounts:register_candidate' %}">Create a profile</a> so you are ready when one is posted.{% endif %}</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--royal" id="join" aria-labelledby="join-title">
   <div class="wrap split split--even">
     <div>
-      <h2 id="intro-title">{{ site.intro_heading }}</h2>
-      <p class="lead">{{ site.intro_text }}</p>
-      <div class="actions"><a class="btn" href="{% url 'core:about' %}">Discover GCB</a></div>
+      <h2 id="join-title">Join our WhatsApp group for new openings.</h2>
+      <p class="lead">Our team shares openings in the group. When you apply, we ask for your resume and documents in a private chat, never in the group.</p>
+      <ul class="ticks">
+        <li>Join the group</li><li>Choose the openings that suit you</li><li>Send your resume and documents privately when our team asks</li>
+      </ul>
+      <div class="actions">
+        {% if site.whatsapp_url %}<a class="btn btn--gold" href="{{ site.whatsapp_url }}" rel="noopener">Join WhatsApp group</a>{% endif %}
+      </div>
+      {% if site.phone_numbers %}
+        <p>Call us: {% for number in site.phone_numbers %}<a href="tel:{{ number|cut:' ' }}">{{ number }}</a>{% if not forloop.last %} or {% endif %}{% endfor %}</p>
+      {% endif %}
+      <p class="small muted">Never pay anyone for a job offer. GCB does not guarantee jobs, salaries or visas.</p>
     </div>
-    <div class="frame">{% include "partials/photo.html" with p=photos.intro %}</div>
+    <div class="frame">{% include "partials/photo.html" with p=photos.counselling %}</div>
   </div>
 </section>
 
 <section class="section section--white" id="services" aria-labelledby="services-title">
   <div class="wrap">
-    <div class="head-row"><h2 id="services-title">Our services</h2></div>
+    <div class="head-row"><h2 id="services-title">Other services</h2></div>
     <ul class="index">
       {% for service in services %}
         <li>
@@ -50,100 +79,6 @@
         </li>
       {% endfor %}
     </ul>
-  </div>
-</section>
-
-<section class="section section--navy" aria-labelledby="careers-title">
-  <div class="wrap">
-    <div class="head-row"><h2 id="careers-title">Find the Opportunity That Moves You Forward.</h2></div>
-    <form class="search" method="get" action="{% url 'careers:list' %}">
-      {% include "partials/search_fields.html" with form=search_form %}
-    </form>
-    <ul class="linklist" aria-label="Job categories">
-      {% for key, label in industries %}<li><a href="{% url 'careers:list' %}?industry={{ key }}">{{ label }}</a></li>{% endfor %}
-    </ul>
-    <div class="section--tight">
-      {% if jobs %}
-        <div class="head-row"><h3>Latest listings</h3><a class="textlink" href="{% url 'careers:list' %}">View all jobs</a></div>
-        {% include "partials/job_rows.html" %}
-      {% else %}
-        <p class="empty">No vacancies are open right now. <a href="{% url 'accounts:register_candidate' %}">Create a profile</a> so you are ready when one is posted.</p>
-      {% endif %}
-    </div>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="education-title">
-  <div class="wrap split split--even">
-    <div class="frame">{% include "partials/photo.html" with p=photos.education %}</div>
-    <div>
-      <h2 id="education-title">Education That Opens New Possibilities.</h2>
-      <ul class="ticks">
-        <li>Academic counselling</li><li>Course discovery</li><li>University selection</li><li>Admission guidance</li>
-        <li>Study destination guidance</li><li>Application assistance</li><li>Scholarship information</li>
-      </ul>
-      <ul class="linklist" aria-label="Study destinations">
-        {% for d in destinations %}<li><a href="{{ d.get_absolute_url }}">{{ d.name }}</a></li>{% endfor %}
-      </ul>
-      <p class="small muted">Admission, scholarships and visas are never guaranteed.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section section--white" aria-labelledby="counselling-title">
-  <div class="wrap split split--even">
-    <div>
-      <h2 id="counselling-title">Make Your Next Move With Confidence.</h2>
-      <ul class="ticks">
-        <li>One-to-one career counselling</li><li>Student career guidance</li><li>Professional career planning</li>
-        <li>Career change guidance</li><li>Interview preparation</li><li>Resume development</li><li>Higher education guidance</li>
-      </ul>
-      <div class="actions"><a class="btn" href="{% url 'enquiries:book' %}">Schedule your session</a></div>
-    </div>
-    <div class="frame frame--tall">{% include "partials/photo.html" with p=photos.counselling %}</div>
-  </div>
-</section>
-
-<section class="section section--royal" aria-labelledby="employers-title">
-  <div class="wrap split split--even">
-    <div>
-      <h2 id="employers-title">Discover Talent. Build Your Future.</h2>
-      <p class="lead">Recruitment support for organisations: we agree the role, source and screen candidates, and keep you informed.</p>
-      <ul class="ticks">
-        <li>Recruitment partnerships</li><li>Talent sourcing</li><li>Candidate screening</li><li>Permanent recruitment</li>
-        <li>Contract recruitment where supported</li><li>Workforce solutions</li>
-      </ul>
-      <div class="actions"><a class="btn btn--gold" href="{% url 'enquiries:employer' %}">Hire with GCB</a></div>
-    </div>
-    <div class="frame">{% include "partials/photo.html" with p=photos.employers %}</div>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="why-title">
-  <div class="wrap">
-    <div class="head-row"><h2 id="why-title">Your Ambition Deserves a Professional Partner.</h2></div>
-    <ul class="points">
-      {% for name, title, text in why_points %}<li>{% icon name %}<h3>{{ title }}</h3><p>{{ text }}</p></li>{% endfor %}
-    </ul>
-  </div>
-</section>
-
-<section class="section section--navy" aria-labelledby="process-title">
-  <div class="wrap">
-    <h2 id="process-title">Our process</h2>
-    <ol class="route">
-      {% for title, text in process_steps %}<li><h3>{{ title }}</h3><p>{{ text }}</p></li>{% endfor %}
-    </ol>
-  </div>
-</section>
-
-<section class="section section--white" aria-labelledby="insights-title">
-  <div class="wrap">
-    <div class="head-row">
-      <h2 id="insights-title">Insights and resources</h2>
-      <a class="textlink" href="{% url 'content:resources' %}">Visit the knowledge centre</a>
-    </div>
-    {% if articles %}{% include "partials/article_list.html" %}{% else %}<p class="empty">Articles will appear here when they are published.</p>{% endif %}
   </div>
 </section>
 

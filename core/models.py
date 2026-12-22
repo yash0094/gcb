@@ -18,10 +18,10 @@ class SiteSettings(models.Model):
     instagram_url = models.URLField(blank=True)
     whatsapp_url = models.URLField("WhatsApp group invite link", blank=True)
 
-    hero_heading = models.CharField(max_length=120, default="Live your dreams with career.")
+    hero_heading = models.CharField(max_length=120, default="Find your next job with Global Career Bureau.")
     hero_statement = models.TextField(
-        default="Your ambitions deserve the right direction. Discover career opportunities, educational "
-        "pathways and professional guidance designed to take you further."
+        default="Browse openings in India and overseas, join our WhatsApp group, and get support with your "
+        "resume and documents. We never guarantee jobs, salaries or visas."
     )
     intro_heading = models.CharField(max_length=120, default="Your Future. Our Direction.")
     intro_text = models.TextField(

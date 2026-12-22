@@ -173,11 +173,9 @@ class CrawlTests(Base):
 class PageTests(Base):
     def test_home_has_required_content(self):
         html = Client().get("/").content.decode()
-        for text in ["Live your dreams with career.", "Your Future. Our Direction.", "Explore opportunities",
-                     "Find the Opportunity That Moves You Forward.", "Education That Opens New Possibilities.",
-                     "Make Your Next Move With Confidence.", "Discover Talent. Build Your Future.",
-                     "Your Ambition Deserves a Professional Partner.", "Your Next Chapter Starts Here.",
-                     "application/ld+json"]:
+        for text in ["Find your next job with Global Career Bureau.", "Browse jobs", "Search open jobs",
+                     "Join our WhatsApp group for new openings.", "Other services",
+                     "Your Next Chapter Starts Here.", "application/ld+json"]:
             self.assertIn(text, html)
 
     def test_security_headers(self):
@@ -250,7 +248,7 @@ class JobTests(Base):
         html = Client().get("/careers/").content.decode()
         self.assertIn("No openings are listed right now", html)
         self.assertNotIn("match these filters", html)
-        self.assertIn("No vacancies are open right now", Client().get("/").content.decode())
+        self.assertIn("No openings are published right now", Client().get("/").content.decode())
 
     def test_overseas_job_needs_mea_registration(self):
         job = self.make_job(title="Abroad", country="United Arab Emirates", status="pending")
@@ -605,9 +603,9 @@ class ContactDetailsTests(Base):
     def test_both_numbers_are_shown_and_callable(self):
         for path in ("/", "/contact/"):
             html = Client().get(path).content.decode()
-            for number in ("8722375898", "9035191643"):
-                self.assertIn(f'href="tel:{number}"', html, path)
-                self.assertIn(f">{number}</a>", html, path)
+            for shown, dialed in (("+91 87223 75898", "+918722375898"), ("+91 90351 91643", "+919035191643")):
+                self.assertIn(f'href="tel:{dialed}"', html, path)
+                self.assertIn(f">{shown}</a>", html, path)
 
     def test_whatsapp_group_link_on_contact_and_footer(self):
         link = "https://chat.whatsapp.com/FYB9rg6L4mb34NFLfg4Kj1"

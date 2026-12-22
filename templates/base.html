@@ -73,7 +73,7 @@
           <img class="footer__logo" src="{% static 'img/logo-full.png' %}" alt="Global Career Bureau" width="645" height="585">
           {% if site.address %}<p>{{ site.address|linebreaksbr }}</p>{% endif %}
           {% if site.contact_email %}<p><a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></p>{% endif %}
-          {% for number in site.phone_numbers %}<p><a href="tel:{{ number }}">{{ number }}</a></p>{% endfor %}
+          {% for number in site.phone_numbers %}<p><a href="tel:{{ number|cut:' ' }}">{{ number }}</a></p>{% endfor %}
           {% if site.linkedin_url %}<p><a href="{{ site.linkedin_url }}" rel="noopener">LinkedIn</a></p>{% endif %}
           {% if site.instagram_url %}<p><a href="{{ site.instagram_url }}" rel="noopener">Instagram</a></p>{% endif %}
           {% if site.whatsapp_url %}<p><a href="{{ site.whatsapp_url }}" rel="noopener">WhatsApp group</a></p>{% endif %}

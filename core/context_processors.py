@@ -4,8 +4,8 @@ from .models import SiteImage, SiteSettings
 
 NAV = [
     ("Home", "/"),
+    ("Jobs", "/careers/"),
     ("About GCB", "/about/"),
-    ("Careers", "/careers/"),
     ("Education", "/education/"),
     ("Career Counselling", "/career-counselling/"),
     ("Corporate Solutions", "/corporate-solutions/"),

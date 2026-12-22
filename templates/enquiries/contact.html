@@ -8,7 +8,7 @@
   <h2>Contact details</h2>
   <ul class="rows">
     {% if site.contact_email %}<li>Email: <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></li>{% endif %}
-    {% for number in site.phone_numbers %}<li>Phone: <a href="tel:{{ number }}">{{ number }}</a></li>{% endfor %}
+    {% for number in site.phone_numbers %}<li>Phone: <a href="tel:{{ number|cut:' ' }}">{{ number }}</a></li>{% endfor %}
     {% if site.whatsapp_url %}<li>WhatsApp group: <a href="{{ site.whatsapp_url }}" rel="noopener">Join our group</a></li>{% endif %}
     {% if site.address %}<li>{{ site.address|linebreaksbr }}</li>{% endif %}
     {% if site.office_hours %}<li>Hours: {{ site.office_hours }}</li>{% endif %}
