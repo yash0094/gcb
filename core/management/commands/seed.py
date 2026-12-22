@@ -13,6 +13,7 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         SiteSettings.objects.get_or_create(pk=1, defaults={
             "phone": "+91 87223 75898, +91 90351 91643",
+            "contact_email": "globalcareerbereau@gmail.com",
             "whatsapp_url": "https://chat.whatsapp.com/FYB9rg6L4mb34NFLfg4Kj1",
             "hero_heading": "Find your next job with Global Career Bureau.",
             "hero_statement": "Browse openings in India and overseas, join our WhatsApp group, and get support with your resume and documents. We never guarantee jobs, salaries or visas.",
