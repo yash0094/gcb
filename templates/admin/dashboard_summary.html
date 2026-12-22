@@ -1,0 +1,13 @@
+<div style="width:100%;margin-bottom:20px">
+  {% if warnings %}
+    <ul class="messagelist">{% for w in warnings %}<li class="warning">{{ w }}</li>{% endfor %}</ul>
+  {% endif %}
+  {% if cards %}
+    <div class="module">
+      <table style="width:100%">
+        <caption>Waiting for attention</caption>
+        {% for c in cards %}<tr><th scope="row"><a href="{{ c.url }}">{{ c.label }}</a></th><td style="text-align:right;font-weight:bold">{{ c.count }}</td></tr>{% endfor %}
+      </table>
+    </div>
+  {% endif %}
+</div>

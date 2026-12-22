@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Mission and Vision | Global Career Bureau{% endblock %}
+{% block description %}The mission, vision and working principles of Global Career Bureau.{% endblock %}
+{% block content %}
+<section class="banner">
+  {% include "partials/meridian.html" %}
+  <div class="wrap"><h1>Mission and vision</h1></div>
+</section>
+<section class="section">
+  <div class="wrap split">
+    <h2>Our mission</h2>
+    <p class="lead">To help people make informed career and education decisions, and to help organisations find people who fit their work.</p>
+  </div>
+</section>
+<section class="section section--white">
+  <div class="wrap split">
+    <h2>Our vision</h2>
+    <p class="lead">To be a career partner that individuals trust with their professional future and organisations trust with their talent requirements.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap split">
+    <h2>What we hold ourselves to</h2>
+    <ul class="rows">
+      <li><h3>Honest about outcomes</h3><p>We do not guarantee jobs, admissions, salaries or visas.</p></li>
+      <li><h3>Clear about money</h3><p>Fees and refund terms in writing before payment.</p></li>
+      <li><h3>Careful with personal data</h3><p>Your resume is shared with an employer only with your permission.</p></li>
+      <li><h3>Grounded in sources</h3><p>For rules set by governments and institutions, we point to the official source.</p></li>
+    </ul>
+  </div>
+</section>
+{% include "partials/cta.html" %}
+{% endblock %}

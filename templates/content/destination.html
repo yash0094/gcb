@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Study in {{ destination.name }} | Global Career Bureau{% endblock %}
+{% block description %}{{ destination.summary }}{% endblock %}
+{% block content %}
+<section class="banner">
+  {% include "partials/meridian.html" %}
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'content:international_education' %}">International education</a></nav>
+    <h1>{% if destination.slug == "other-destinations" %}Other destinations{% else %}Study in {{ destination.name }}{% endif %}</h1>
+    <p>{{ destination.summary }}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap split">
+    <div>
+      <p class="lead">{{ destination.overview }}</p>
+      {% if destination.official_url %}
+        <p><a class="textlink" href="{{ destination.official_url }}" rel="noopener" target="_blank">{{ destination.official_label }} (opens in a new tab)</a></p>
+      {% endif %}
+      <div class="actions"><a class="btn" href="{% url 'enquiries:education' %}">Ask about {% if destination.slug == "other-destinations" %}your destination{% else %}{{ destination.name }}{% endif %}</a></div>
+    </div>
+    <div>
+      <h2>Check before you choose</h2>
+      <ul class="rows">{% for item in destination.consideration_list %}<li>{{ item }}</li>{% endfor %}</ul>
+      <p class="small muted">Rules and fees change. This guide is general information, not immigration advice.</p>
+    </div>
+  </div>
+</section>
+<section class="section section--white">
+  <div class="wrap"><h2>More destinations</h2>
+    <ul class="linklist">{% for d in others %}<li><a href="{{ d.get_absolute_url }}">{{ d.name }}</a></li>{% endfor %}</ul>
+  </div>
+</section>
+{% endblock %}

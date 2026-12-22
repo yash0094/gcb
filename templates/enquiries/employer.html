@@ -1,0 +1,14 @@
+{% extends "enquiries/_form_page.html" %}
+{% block title %}Hire with GCB | Global Career Bureau{% endblock %}
+{% block description %}Send a recruitment requirement to Global Career Bureau: permanent, contract and workforce hiring.{% endblock %}
+{% block heading %}Hire with GCB{% endblock %}
+{% block intro %}Describe the roles you need to fill. We agree scope and fees in writing before starting.{% endblock %}
+{% block aside %}
+  <h2>What happens next</h2>
+  <ul class="rows">
+    <li>We review your requirement.</li>
+    <li>We confirm whether we can support it.</li>
+    <li>We agree terms, then begin sourcing and screening.</li>
+  </ul>
+  <p>Want to post vacancies yourself? <a href="{% url 'accounts:register_employer' %}">Register as an employer</a>.</p>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load gcb %}
+{% block title %}About GCB | Global Career Bureau{% endblock %}
+{% block description %}About Global Career Bureau, a career, education and recruitment organisation for Indian and international audiences.{% endblock %}
+{% block content %}
+<section class="banner">
+  {% include "partials/meridian.html" %}
+  <div class="wrap">
+    <h1>About Global Career Bureau</h1>
+    <p>Career opportunities, education guidance, counselling and recruitment under one organisation.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap split split--even">
+    <div>
+      <h2>{{ site.intro_heading }}</h2>
+      <p class="lead">{{ site.intro_text }}</p>
+      <p>We work with students, working professionals, employers and institutions, in India and for people looking beyond it.</p>
+      <div class="actions">
+        <a class="btn" href="{% url 'core:mission' %}">Mission and vision</a>
+        <a class="btn btn--line" href="{% url 'core:team' %}">Leadership and team</a>
+      </div>
+    </div>
+    <div class="frame">{% include "partials/photo.html" with p=photos.intro %}</div>
+  </div>
+</section>
+<section class="section section--white">
+  <div class="wrap">
+    <h2>How we work</h2>
+    <ul class="points">
+      {% for name, title, text in why_points %}<li>{% icon name %}<h3>{{ title }}</h3><p>{{ text }}</p></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+<section class="section section--navy">
+  <div class="wrap">
+    <h2>Our process</h2>
+    <ol class="route">{% for title, text in process_steps %}<li><h3>{{ title }}</h3><p>{{ text }}</p></li>{% endfor %}</ol>
+  </div>
+</section>
+{% include "partials/cta.html" %}
+{% endblock %}

@@ -1,0 +1,9 @@
+<ul class="rows grid grid--3">
+  {% for article in articles %}
+    <li>
+      <div class="meta"><span>{{ article.category.name }}</span><span>{{ article.published_at|date:"j F Y" }}</span></div>
+      <h3><a href="{{ article.get_absolute_url }}">{{ article.title }}</a></h3>
+      <p class="muted">{{ article.summary }}</p>
+    </li>
+  {% endfor %}
+</ul>

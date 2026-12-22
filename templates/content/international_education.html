@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}International Education Guidance | Global Career Bureau{% endblock %}
+{% block description %}Compare study destinations including the UK, US, Canada, Australia, Germany, Ireland and India, with links to official sources.{% endblock %}
+{% block content %}
+<section class="banner">
+  {% include "partials/meridian.html" %}
+  <div class="wrap">
+    <h1>Education That Opens New Possibilities.</h1>
+    <p>Compare destinations, then confirm the details with the official source.</p>
+    <div class="actions"><a class="btn btn--gold" href="{% url 'enquiries:education' %}">Send an education enquiry</a></div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <ul class="rows grid grid--2">
+      {% for d in destinations %}<li><h3><a href="{{ d.get_absolute_url }}">{{ d.name }}</a></h3><p class="muted">{{ d.summary }}</p></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+<section class="section section--white">
+  <div class="wrap split">
+    <h2>Scholarship information</h2>
+    <div>
+      <p>Scholarships are offered by governments, institutions and foundations, each with its own eligibility rules and deadlines. We can help you find where to look and prepare your application.</p>
+      <p>No consultant can promise an award. Never pay someone who says they can secure one.</p>
+    </div>
+  </div>
+</section>
+{% include "partials/cta.html" %}
+{% endblock %}

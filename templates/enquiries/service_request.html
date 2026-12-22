@@ -1,0 +1,9 @@
+{% extends "enquiries/_form_page.html" %}
+{% block title %}Request a Service | Global Career Bureau{% endblock %}
+{% block heading %}{% if chosen %}Request {{ chosen.title }}{% else %}Request a service{% endif %}{% endblock %}
+{% block intro %}Tell us your situation and what you hope to achieve.{% endblock %}
+{% block submit %}Send request{% endblock %}
+{% block aside %}
+  <h2>Fees</h2>
+  <p>{{ site.fees_statement }}</p>
+{% endblock %}

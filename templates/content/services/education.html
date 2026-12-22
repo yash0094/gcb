@@ -1,0 +1,16 @@
+{% extends "content/services/_base.html" %}
+{% block actions %}
+  <a class="btn btn--gold" href="{% url 'enquiries:education' %}">Send an education enquiry</a>
+  <a class="btn btn--line" href="{% url 'content:international_education' %}">International education</a>
+{% endblock %}
+{% block beside %}<div class="frame">{% include "partials/photo.html" with p=photos.education %}</div>{% endblock %}
+{% block extra %}
+<section class="section section--navy">
+  <div class="wrap split">
+    <div><h2>Study destinations</h2><p class="muted">Each guide links to an official source. Admission, scholarships and visas are never guaranteed.</p></div>
+    <ul class="rows">
+      {% for d in destinations %}<li><h3><a href="{{ d.get_absolute_url }}">{{ d.name }}</a></h3><p class="muted">{{ d.summary }}</p></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

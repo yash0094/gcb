@@ -1,0 +1,20 @@
+{% extends "content/services/_base.html" %}
+{% block heading %}Discover Talent. Build Your Future.{% endblock %}
+{% block actions %}
+  <a class="btn btn--gold" href="{% url 'enquiries:employer' %}">Hire with GCB</a>
+  <a class="btn btn--line" href="{% url 'accounts:register_employer' %}">Register as an employer</a>
+{% endblock %}
+{% block beside %}<div class="frame">{% include "partials/photo.html" with p=photos.employers %}</div>{% endblock %}
+{% block extra %}
+<section class="section section--navy">
+  <div class="wrap split">
+    <h2>Ways to work with us</h2>
+    <ul class="rows">
+      <li><h3>Recruitment partnerships</h3><p class="muted">Ongoing support for organisations that hire regularly.</p></li>
+      <li><h3>Talent sourcing and candidate screening</h3><p class="muted">Candidates matched against the criteria you set.</p></li>
+      <li><h3>Permanent recruitment</h3><p class="muted">Support for long-term roles.</p></li>
+      <li><h3>Contract recruitment and workforce solutions</h3><p class="muted">Where we can support it. We confirm this before agreeing terms.</p></li>
+    </ul>
+  </div>
+</section>
+{% endblock %}

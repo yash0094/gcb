@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Jobs and Careers | Global Career Bureau{% endblock %}
+{% block description %}Search job openings by title, industry, location, employment type, experience, salary and workplace.{% endblock %}
+{% block robots %}{% if query %}<meta name="robots" content="noindex, follow">{% endif %}{% endblock %}
+{% block content %}
+<section class="banner">
+  <div class="wrap"><h1>Find the Opportunity That Moves You Forward.</h1></div>
+</section>
+<section class="section section--tight section--white">
+  <div class="wrap">
+    <form class="search" method="get" action="{% url 'careers:list' %}">
+      {% include "partials/search_fields.html" %}
+    </form>
+    <p class="small muted">The salary filter applies only to listings with pay stated in INR.{% if query %} <a href="{% url 'careers:list' %}">Clear all filters</a>{% endif %}</p>
+  </div>
+</section>
+<section class="section section--tight">
+  <div class="wrap">
+    <h2 role="status">{{ page.paginator.count }} opening{{ page.paginator.count|pluralize }}</h2>
+    {% if page.object_list %}
+      {% include "partials/job_rows.html" with jobs=page.object_list %}
+      {% if page.paginator.num_pages > 1 %}
+        <nav class="pager" aria-label="Pages">
+          {% if page.has_previous %}<a href="?{{ query }}&page={{ page.previous_page_number }}">Previous</a>{% endif %}
+          <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+          {% if page.has_next %}<a href="?{{ query }}&page={{ page.next_page_number }}">Next</a>{% endif %}
+        </nav>
+      {% endif %}
+    {% else %}
+      <p class="empty">No openings match these filters. Remove one or two, or <a href="{% url 'accounts:register_candidate' %}">create a profile</a> for later.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

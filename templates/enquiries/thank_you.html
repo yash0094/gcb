@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Request received | Global Career Bureau{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="wrap narrow">
+    <h1>Your {{ receipt.kind }} has been received</h1>
+    <p class="lead">Reference: <strong>{{ receipt.reference }}</strong></p>
+    {% if email_configured and receipt.emailed %}
+      <p>We have emailed this reference to you.</p>
+    {% else %}
+      <p class="alert alert--warning">No confirmation email was sent. Note the reference now.</p>
+    {% endif %}
+    {% if receipt.kind == "appointment request" %}<p>This is a request. Your session is booked only after we confirm the date and time.</p>{% endif %}
+    <div class="actions"><a class="btn" href="{% url 'core:home' %}">Back to home</a></div>
+  </div>
+</section>
+{% endblock %}

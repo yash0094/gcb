@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{% if category %}{{ category.name }} | {% endif %}Resources and Articles | Global Career Bureau{% endblock %}
+{% block description %}Career advice, interview guidance, resume advice and international education information.{% endblock %}
+{% block robots %}{% if q %}<meta name="robots" content="noindex">{% endif %}{% endblock %}
+{% block content %}
+<section class="banner">
+  <div class="wrap"><h1>{% if category %}{{ category.name }}{% else %}Insights and resources{% endif %}</h1><p>Practical guidance on careers, study and professional growth.</p></div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <form class="search" method="get" action="">
+      <div class="field"><label for="q">Search articles</label><input id="q" type="search" name="q" value="{{ q }}"></div>
+      <button class="btn" type="submit">Search</button>
+    </form>
+    <ul class="filters section--tight">
+      <li><a href="{% url 'content:resources' %}"{% if not category %} aria-current="page"{% endif %}>All articles</a></li>
+      {% for c in categories %}
+        <li><a href="{% url 'content:category' c.slug %}"{% if category.pk == c.pk %} aria-current="page"{% endif %}>{{ c.name }}</a></li>
+      {% endfor %}
+    </ul>
+    {% if page.object_list %}
+      {% include "partials/article_list.html" with articles=page.object_list %}
+      {% if page.paginator.num_pages > 1 %}
+        <nav class="pager" aria-label="Pages">
+          {% if page.has_previous %}<a href="?q={{ q|urlencode }}&page={{ page.previous_page_number }}">Previous</a>{% endif %}
+          <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+          {% if page.has_next %}<a href="?q={{ q|urlencode }}&page={{ page.next_page_number }}">Next</a>{% endif %}
+        </nav>
+      {% endif %}
+    {% else %}
+      <p class="empty">{% if q %}No articles match "{{ q }}". Try a broader word.{% else %}No articles have been published in this category yet.{% endif %}</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

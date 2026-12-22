@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load gcb %}
+{% block title %}{{ article.title }} | Global Career Bureau{% endblock %}
+{% block description %}{{ article.summary }}{% endblock %}
+{% block og_title %}{{ article.title }}{% endblock %}
+{% block content %}
+<section class="banner">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'content:category' article.category.slug %}">{{ article.category.name }}</a></nav>
+    <h1>{{ article.title }}</h1>
+    <p>{{ article.author_label }}, {{ article.published_at|date:"j F Y" }}</p>
+  </div>
+</section>
+<article class="section">
+  <div class="wrap narrow prose">
+    <p class="lead">{{ article.summary }}</p>
+    {% if article.image %}<img src="{{ article.image.url }}" alt="{{ article.image_alt }}">{% endif %}
+    {{ article.body|prose }}
+  </div>
+</article>
+{% if related %}
+<section class="section section--white">
+  <div class="wrap"><h2>Related reading</h2>{% include "partials/article_list.html" with articles=related %}</div>
+</section>
+{% endif %}
+{% endblock %}

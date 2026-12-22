@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Apply: {{ job.title }} | Global Career Bureau{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="wrap narrow">
+    <h1>Apply for {{ job.title }}</h1>
+    <p class="muted">{{ job.employer_name }}, {{ job.city }}</p>
+    {% if job.is_demo %}<p class="alert alert--warning">Demonstration listing. No employer will review this.</p>{% endif %}
+    <form class="form" method="post" enctype="multipart/form-data" novalidate>
+      {% csrf_token %}{% include "partials/form_fields.html" %}
+      <div class="actions">
+        <button class="btn" type="submit">Submit application</button>
+        <a class="btn btn--line" href="{{ job.get_absolute_url }}">Cancel</a>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

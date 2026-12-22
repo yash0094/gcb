@@ -1,0 +1,10 @@
+{% extends "enquiries/_form_page.html" %}
+{% block title %}Privacy Request | Global Career Bureau{% endblock %}
+{% block heading %}Privacy request{% endblock %}
+{% block intro %}Access, correct or delete your data, withdraw consent or raise a complaint.{% endblock %}
+{% block submit %}Send privacy request{% endblock %}
+{% block aside %}
+  <h2>How it works</h2>
+  <p>We confirm that you control the email address before acting, so no one else can erase or obtain your data.</p>
+  <p><a href="{% url 'core:privacy' %}">Read the Privacy Policy</a></p>
+{% endblock %}

@@ -1,0 +1,1 @@
+<img class="{{ css|default:'photo' }}" src="{{ p.src }}"{% if p.srcset %} srcset="{{ p.srcset }}" sizes="{{ sizes|default:'(max-width: 860px) 100vw, 50vw' }}"{% endif %} alt="{% if not decorative %}{{ p.alt }}{% endif %}"{% if not eager %} loading="lazy"{% else %} fetchpriority="high"{% endif %} decoding="async">

@@ -1,0 +1,17 @@
+{% extends "enquiries/_form_page.html" %}
+{% block title %}Contact Us | Global Career Bureau{% endblock %}
+{% block description %}Contact Global Career Bureau about careers, education, counselling or recruitment.{% endblock %}
+{% block heading %}Connect with GCB{% endblock %}
+{% block intro %}Tell us what you need and the right person can reply.{% endblock %}
+{% block submit %}Send message{% endblock %}
+{% block aside %}
+  <h2>Contact details</h2>
+  <ul class="rows">
+    {% if site.contact_email %}<li>Email: <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></li>{% endif %}
+    {% if site.phone %}<li>Phone: <a href="tel:{{ site.phone }}">{{ site.phone }}</a></li>{% endif %}
+    {% if site.address %}<li>{{ site.address|linebreaksbr }}</li>{% endif %}
+    {% if site.office_hours %}<li>Hours: {{ site.office_hours }}</li>{% endif %}
+    {% if not site.contact_email and not site.phone and not site.address %}<li>Direct contact details have not been published yet. Please use this form.</li>{% endif %}
+  </ul>
+  <p><a href="{% url 'enquiries:book' %}">Book a consultation</a><br><a href="{% url 'enquiries:employer' %}">Hiring enquiry</a><br><a href="{% url 'enquiries:data_request' %}">Privacy request or complaint</a></p>
+{% endblock %}

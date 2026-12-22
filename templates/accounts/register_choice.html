@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Create an account | Global Career Bureau{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="wrap narrow">
+    <h1>Create an account</h1>
+    <ul class="rows">
+      <li><h3><a href="{% url 'accounts:register_candidate' %}">I am looking for work</a></h3><p>Candidate account.</p></li>
+      <li><h3><a href="{% url 'accounts:register_employer' %}">I am hiring</a></h3><p>Employer account, verified before vacancies go live.</p></li>
+    </ul>
+    <p class="actions"><a href="{% url 'accounts:login' %}">I already have an account</a></p>
+  </div>
+</section>
+{% endblock %}

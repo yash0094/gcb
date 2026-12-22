@@ -1,0 +1,15 @@
+{% extends "content/services/_base.html" %}
+{% block heading %}Make Your Next Move With Confidence.{% endblock %}
+{% block actions %}<a class="btn btn--gold" href="{% url 'enquiries:book' %}">Schedule your session</a>{% endblock %}
+{% block beside %}<div class="frame">{% include "partials/photo.html" with p=photos.counselling %}</div>{% endblock %}
+{% block extra %}
+<section class="section section--navy">
+  <div class="wrap split">
+    <div><h2>Sessions we offer</h2><p class="muted">Choose one when you book. If you are not sure, pick one-to-one counselling.</p></div>
+    <ul class="ticks">
+      <li>One-to-one career counselling</li><li>Student career guidance</li><li>Professional career planning</li>
+      <li>Career change guidance</li><li>Interview preparation</li><li>Resume development</li><li>Higher education guidance</li>
+    </ul>
+  </div>
+</section>
+{% endblock %}

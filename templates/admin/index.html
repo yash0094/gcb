@@ -1,0 +1,6 @@
+{% extends "admin/index.html" %}
+{% load gcb %}
+{% block content %}
+{% gcb_dashboard %}
+{{ block.super }}
+{% endblock %}

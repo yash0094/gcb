@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}My profile | Global Career Bureau{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="wrap">
+    <h1>Hello, {{ user.get_short_name }}</h1>
+    <h2>My applications</h2>
+    {% if applications %}
+      <ul class="rows">
+        {% for a in applications %}
+          <li>
+            <h3><a href="{{ a.job.get_absolute_url }}">{{ a.job.title }}</a></h3>
+            <div class="meta"><span>{{ a.job.employer_name }}</span><span>{{ a.created_at|date:"j F Y" }}</span><span>Status: <strong>{{ a.get_status_display }}</strong></span></div>
+            {% if a.status != "withdrawn" and a.status != "unsuccessful" %}
+              <form method="post" action="{% url 'careers:withdraw' a.pk %}">{% csrf_token %}<button class="link-button" type="submit">Withdraw application</button></form>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty">You have not applied for anything yet. <a href="{% url 'careers:list' %}">Search jobs</a></p>
+    {% endif %}
+
+    {% if appointments %}
+      <h2>My appointments</h2>
+      <ul class="rows">
+        {% for a in appointments %}
+          <li><h3>{{ a.get_service_display }}</h3><div class="meta"><span>{{ a.preferred_date|date:"j F Y" }}, {{ a.preferred_time|time:"H:i" }} IST</span><span>{{ a.get_status_display }}</span><span>{{ a.reference }}</span></div></li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+</section>
+<section class="section section--white">
+  <div class="wrap narrow">
+    <h2>Candidate profile</h2>
+    {% if candidate.resume %}<p>Saved resume: <a href="{% url 'accounts:profile_resume' candidate.pk %}">{{ candidate.resume_name }}</a></p>{% endif %}
+    <form class="form" method="post" enctype="multipart/form-data" novalidate>
+      {% csrf_token %}{% include "partials/form_fields.html" %}
+      <div class="actions"><button class="btn" type="submit">Save profile</button></div>
+    </form>
+  </div>
+</section>
+{% include "accounts/_privacy.html" %}
+{% endblock %}

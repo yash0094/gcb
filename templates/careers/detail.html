@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ job.title }} in {{ job.city }} | Global Career Bureau{% endblock %}
+{% block description %}{{ job.title }} at {{ job.employer_name }}, {{ job.city }}. {{ job.get_job_type_display }}, {{ job.experience_requirement }}.{% endblock %}
+{% block robots %}{% if job.is_demo %}<meta name="robots" content="noindex">{% endif %}{% endblock %}
+{% block content %}
+<section class="banner">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'careers:list' %}">All jobs</a></nav>
+    <h1>{{ job.title }}</h1>
+    <p>{{ job.employer_name }}, {{ job.city }}, {{ job.country }}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap split">
+    <div>
+      {% if job.is_demo %}<p class="alert alert--warning">Demonstration listing. This is sample data, not a real vacancy.</p>{% endif %}
+      <dl class="facts">
+        <div><dt>Employer</dt><dd>{{ job.employer_name }}</dd></div>
+        <div><dt>Location</dt><dd>{{ job.city }}, {{ job.country }}</dd></div>
+        <div><dt>Job type</dt><dd>{{ job.get_job_type_display }}, {{ job.get_work_mode_display }}</dd></div>
+        <div><dt>Industry</dt><dd>{{ job.get_industry_display }}</dd></div>
+        <div><dt>Experience</dt><dd>{{ job.experience_requirement }}</dd></div>
+        <div><dt>Salary</dt><dd>{{ job.salary_display }}</dd></div>
+        {% if job.closing_date %}<div><dt>Apply by</dt><dd>{{ job.closing_date|date:"j F Y" }}</dd></div>{% endif %}
+      </dl>
+      <div class="actions">
+        {% if applied %}
+          <a class="btn btn--line" href="{% url 'accounts:profile' %}">You have applied. View status</a>
+        {% elif not can_apply %}
+          <p class="muted">Applications are closed for demonstration listings.</p>
+        {% elif user.is_authenticated and user.role == "candidate" %}
+          <a class="btn btn--gold" href="{% url 'careers:apply' job.pk %}">Apply for this job</a>
+        {% elif user.is_authenticated %}
+          <p class="muted">Sign in with a candidate account to apply.</p>
+        {% else %}
+          <a class="btn btn--gold" href="{% url 'accounts:login' %}?next={% url 'careers:apply' job.pk %}">Sign in to apply</a>
+          <a class="btn btn--line" href="{% url 'accounts:register_candidate' %}?next={% url 'careers:apply' job.pk %}">Create an account</a>
+        {% endif %}
+      </div>
+    </div>
+    <div class="prose">
+      <h2>Job description</h2>
+      {{ job.description|linebreaks }}
+      <h2>Requirements</h2>
+      <ul>{% for item in job.requirement_list %}<li>{{ item }}</li>{% endfor %}</ul>
+      <h2>How to apply</h2>
+      {{ job.how_to_apply|linebreaks }}
+    </div>
+  </div>
+</section>
+{% endblock %}

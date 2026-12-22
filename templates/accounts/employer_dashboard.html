@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Employer dashboard | Global Career Bureau{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="wrap">
+    <h1>{{ employer.company_name }}</h1>
+    <p><span class="badge">{{ employer.get_status_display }}</span></p>
+    {% if employer.status == "pending" %}<p class="alert">We are verifying your company. You can post vacancies once that is done.</p>{% endif %}
+    {% if employer.status == "suspended" %}<p class="alert alert--error">This account is suspended. <a href="{% url 'enquiries:contact' %}">Contact us</a>.</p>{% endif %}
+
+    <div class="head-row"><h2>Vacancies</h2>{% if employer.is_verified %}<a class="btn btn--small" href="{% url 'careers:job_new' %}">Post a vacancy</a>{% endif %}</div>
+    {% if jobs %}
+      <div class="table-scroll"><table>
+        <thead><tr><th>Position</th><th>Location</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+          {% for job in jobs %}
+            <tr>
+              <td>{{ job.title }}</td><td>{{ job.city }}</td><td>{{ job.get_status_display }}</td>
+              <td>
+                {% if employer.is_verified %}<a href="{% url 'careers:job_edit' job.pk %}">Edit</a>{% endif %}
+                {% if job.status != "closed" %}
+                  <form method="post" action="{% url 'careers:job_close' job.pk %}">{% csrf_token %}<button class="link-button" type="submit">Close</button></form>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table></div>
+    {% else %}
+      <p class="empty">No vacancies yet.</p>
+    {% endif %}
+
+    <h2 class="section--tight">Applications</h2>
+    {% if employer.is_verified and applications %}
+      <ul class="rows">
+        {% for a in applications %}
+          <li><h3><a href="{% url 'careers:employer_application' a.pk %}">{{ a.candidate.full_name }}</a></h3>
+          <div class="meta"><span>{{ a.job.title }}</span><span>{{ a.created_at|date:"j F Y" }}</span><span>{{ a.get_status_display }}</span></div></li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty">No applications yet.</p>
+    {% endif %}
+  </div>
+</section>
+<section class="section section--white">
+  <div class="wrap narrow">
+    <h2>Company details</h2>
+    <form class="form" method="post" novalidate>
+      {% csrf_token %}{% include "partials/form_fields.html" %}
+      <div class="actions"><button class="btn" type="submit">Save details</button></div>
+    </form>
+  </div>
+</section>
+{% include "accounts/_privacy.html" %}
+{% endblock %}

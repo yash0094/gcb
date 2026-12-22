@@ -1,0 +1,14 @@
+{% extends "enquiries/_form_page.html" %}
+{% block title %}Book a Consultation | Global Career Bureau{% endblock %}
+{% block description %}Request a one-to-one career counselling, interview preparation or higher education guidance session.{% endblock %}
+{% block heading %}Book a consultation{% endblock %}
+{% block intro %}Choose a preferred date and time. Your session is booked once we confirm it.{% endblock %}
+{% block submit %}Request appointment{% endblock %}
+{% block aside %}
+  <h2>Good to know</h2>
+  <ul class="rows">
+    <li>Times are in Indian Standard Time.</li>
+    <li>{{ site.fees_statement }}</li>
+    <li>Sessions are career guidance, not therapy or immigration advice.</li>
+  </ul>
+{% endblock %}

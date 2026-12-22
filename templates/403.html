@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}No access | Global Career Bureau{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="section"><div class="wrap narrow">
+  <h1>This page is for a different type of account</h1>
+  <p>Candidate pages need a candidate account and employer pages need an employer account. Sign out and sign in with the right one.</p>
+  <div class="actions"><a class="btn" href="{% url 'accounts:home' %}">Go to my account</a></div>
+</div></section>
+{% endblock %}

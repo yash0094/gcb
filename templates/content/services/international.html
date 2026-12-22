@@ -1,0 +1,19 @@
+{% extends "content/services/_base.html" %}
+{% block heading %}Global Opportunities{% endblock %}
+{% block beside %}
+  {% if not site.mea_rc_number %}
+    <p class="alert alert--warning">GCB does not currently show a Recruiting Agent registration from India's Ministry of External Affairs, so it does not recruit for jobs outside India. Guidance on study and career planning abroad is available.</p>
+  {% else %}
+    <p class="alert">MEA Recruiting Agent registration: {{ site.mea_rc_number }}</p>
+  {% endif %}
+  <p>Check any overseas recruiting agent on the government's <a href="https://emigrate.gov.in/" rel="noopener">eMigrate portal</a> before paying or handing over documents.</p>
+{% endblock %}
+{% block extra %}
+<section class="section section--navy">
+  <div class="wrap">
+    <div class="head-row"><h2>Study destinations</h2><a class="textlink" href="{% url 'content:international_education' %}">International education</a></div>
+    <ul class="linklist">{% for d in destinations %}<li><a href="{{ d.get_absolute_url }}">{{ d.name }}</a></li>{% endfor %}</ul>
+    <p class="actions"><a class="btn btn--line" href="{% url 'enquiries:partner' %}">Institutions: partner with us</a></p>
+  </div>
+</section>
+{% endblock %}

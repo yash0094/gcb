@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Leadership and Team | Global Career Bureau{% endblock %}
+{% block description %}The people who lead and deliver the work of Global Career Bureau.{% endblock %}
+{% block content %}
+<section class="banner">
+  {% include "partials/meridian.html" %}
+  <div class="wrap"><h1>Leadership and team</h1></div>
+</section>
+<section class="section">
+  <div class="wrap">
+    {% if members %}
+      <ul class="rows grid grid--3">
+        {% for member in members %}
+          <li>
+            {% if member.photo %}<div class="frame frame--tall"><img class="photo" src="{{ member.photo.url }}" alt="{{ member.name }}" loading="lazy"></div>{% endif %}
+            <h3>{{ member.name }}</h3>
+            <p>{{ member.role }}</p>
+            <p class="muted">{{ member.bio }}</p>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty">Team profiles have not been published yet. For questions about who will handle your case, <a href="{% url 'enquiries:contact' %}">contact us</a>.</p>
+    {% endif %}
+  </div>
+</section>
+{% include "partials/cta.html" %}
+{% endblock %}

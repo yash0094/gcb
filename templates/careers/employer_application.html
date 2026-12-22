@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Application | Global Career Bureau{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="wrap narrow">
+    <nav class="crumbs"><a href="{% url 'accounts:employer' %}">Employer dashboard</a></nav>
+    <h1>{{ application.candidate.full_name }}</h1>
+    <dl class="facts">
+      <div><dt>Position</dt><dd>{{ application.job.title }}</dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:{{ application.candidate.email }}">{{ application.candidate.email }}</a></dd></div>
+      <div><dt>Submitted</dt><dd>{{ application.created_at|date:"j F Y" }}</dd></div>
+      <div><dt>Status</dt><dd>{{ application.get_status_display }}</dd></div>
+      <div><dt>Resume</dt><dd>{% if withdrawn %}Withdrawn by the candidate{% else %}<a href="{% url 'accounts:application_resume' application.pk %}">Download</a>{% endif %}</dd></div>
+    </dl>
+    {% if application.cover_note %}<h2>Cover note</h2>{{ application.cover_note|linebreaks }}{% endif %}
+    {% if not withdrawn %}
+      <form class="form" method="post">
+        {% csrf_token %}{% include "partials/form_fields.html" %}
+        <div class="actions"><button class="btn" type="submit">Update status</button></div>
+      </form>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

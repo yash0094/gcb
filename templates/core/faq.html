@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Frequently Asked Questions | Global Career Bureau{% endblock %}
+{% block description %}Answers about applications, counselling bookings, fees, privacy and employer registration.{% endblock %}
+{% block content %}
+<section class="banner">
+  {% include "partials/meridian.html" %}
+  <div class="wrap"><h1>Frequently asked questions</h1></div>
+</section>
+<section class="section">
+  <div class="wrap narrow">
+    {% for faq in faqs %}
+      <details><summary>{{ faq.question }}</summary><p>{{ faq.answer }}</p></details>
+    {% empty %}
+      <p class="empty">No questions have been published yet.</p>
+    {% endfor %}
+    <p class="actions"><a class="btn" href="{% url 'enquiries:contact' %}">Ask another question</a></p>
+  </div>
+</section>
+{% endblock %}

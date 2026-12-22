@@ -1,0 +1,13 @@
+{% extends "content/services/_base.html" %}
+{% block actions %}
+  <a class="btn btn--gold" href="{% url 'careers:list' %}">Find a job</a>
+  <a class="btn btn--line" href="{% url 'enquiries:service_request' %}?service={{ service.key }}">Request placement support</a>
+{% endblock %}
+{% block extra %}
+<section class="section section--navy">
+  <div class="wrap">
+    <div class="head-row"><h2>Current listings</h2><a class="textlink" href="{% url 'careers:list' %}">View all jobs</a></div>
+    {% if jobs %}{% include "partials/job_rows.html" %}{% else %}<p class="empty">No vacancies are open right now.</p>{% endif %}
+  </div>
+</section>
+{% endblock %}

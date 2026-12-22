@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="banner">
+  {% include "partials/meridian.html" %}
+  <div class="wrap"><h1>{% block heading %}{% endblock %}</h1><p>{% block intro %}{% endblock %}</p></div>
+</section>
+<section class="section">
+  <div class="wrap split">
+    <div>{% block aside %}{% endblock %}</div>
+    <form class="form" method="post" novalidate>
+      {% csrf_token %}{% include "partials/form_fields.html" %}
+      <div class="actions"><button class="btn" type="submit">{% block submit %}Send enquiry{% endblock %}</button></div>
+    </form>
+  </div>
+</section>
+{% endblock %}

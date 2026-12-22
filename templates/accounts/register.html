@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{% if kind == "employer" %}Employer{% else %}Candidate{% endif %} registration | Global Career Bureau{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="wrap narrow">
+    <h1>{% if kind == "employer" %}Employer registration{% else %}Candidate registration{% endif %}</h1>
+    <p class="muted">{% if kind == "employer" %}We verify your company before any vacancy appears.{% else %}Add your resume after you register, then apply in one step.{% endif %}</p>
+    <form class="form" method="post" novalidate>
+      {% csrf_token %}{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      {% include "partials/form_fields.html" %}
+      <div class="actions"><button class="btn" type="submit">Create account</button></div>
+    </form>
+    <p><a href="{% url 'core:terms' %}">Terms and Conditions</a> &nbsp; <a href="{% url 'core:privacy' %}">Privacy Policy</a> &nbsp; <a href="{% url 'accounts:login' %}">Sign in instead</a></p>
+  </div>
+</section>
+{% endblock %}

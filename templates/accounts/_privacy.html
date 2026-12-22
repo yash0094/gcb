@@ -1,0 +1,11 @@
+<section class="section section--tight">
+  <div class="wrap narrow">
+    <h2>Your data</h2>
+    <p><a href="{% url 'accounts:password_change' %}">Change my password</a><br><a href="{% url 'accounts:export' %}">Download a copy of my data</a></p>
+    <form method="post" action="{% url 'accounts:delete_request' %}">
+      {% csrf_token %}
+      <button class="btn btn--line btn--small" type="submit">Request deletion of my account</button>
+      <p class="small muted">Our team reviews the request. Deletion removes your profile, applications and resume files.</p>
+    </form>
+  </div>
+</section>

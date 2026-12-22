@@ -1,0 +1,14 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<p><strong>This permanently deletes each person's account, applications, resume files, enquiries and bookings. It cannot be undone.</strong></p>
+<p>Only verified deletion requests are processed.</p>
+<ul>{% for r in requests %}<li>{{ r.reference }}: {{ r.email }} ({{ r.get_request_type_display }}, {% if r.identity_verified %}verified{% else %}NOT verified{% endif %})</li>{% endfor %}</ul>
+<form method="post">
+  {% csrf_token %}
+  {% for r in requests %}<input type="hidden" name="_selected_action" value="{{ r.pk }}">{% endfor %}
+  <input type="hidden" name="action" value="erase">
+  <input type="hidden" name="confirm_erase" value="yes">
+  <input type="submit" value="Yes, erase permanently">
+  <a href="">Cancel</a>
+</form>
+{% endblock %}

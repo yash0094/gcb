@@ -1,0 +1,15 @@
+<ul class="rows">
+  {% for job in jobs %}
+    <li>
+      <h3><a href="{{ job.get_absolute_url }}">{{ job.title }}</a> {% if job.is_demo %}<span class="badge">Demonstration listing</span>{% endif %}</h3>
+      <p>{{ job.employer_name }}</p>
+      <div class="meta">
+        <span>{{ job.city }}, {{ job.country }}</span>
+        <span>{{ job.get_job_type_display }}</span>
+        <span>{{ job.get_work_mode_display }}</span>
+        <span>{{ job.experience_requirement }}</span>
+        <span>Salary: {{ job.salary_display }}</span>
+      </div>
+    </li>
+  {% endfor %}
+</ul>

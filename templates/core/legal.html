@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load gcb %}
+{% block title %}{{ page.title }} | Global Career Bureau{% endblock %}
+{% block description %}{{ page.title }} of Global Career Bureau.{% endblock %}
+{% block content %}
+<section class="banner">
+  <div class="wrap"><h1>{{ page.title }}</h1><p>Last updated {{ page.updated_at|date:"j F Y" }}</p></div>
+</section>
+<section class="section">
+  <div class="wrap narrow prose">
+    {% if not site.legal_pages_reviewed %}
+      <p class="alert alert--warning">Draft awaiting legal review.</p>
+    {% endif %}
+    {{ page.body|prose }}
+    {% if page.slug == "disclaimer" %}
+      <h2>Fees</h2><p>{{ site.fees_statement }}</p>
+      <h2>Refunds</h2><p>{{ site.refund_statement }}</p>
+    {% endif %}
+    {% if page.slug == "privacy-policy" %}
+      <h2>Grievance contact</h2>
+      {% if site.grievance_officer_email %}
+        <p>{{ site.grievance_officer_name }} <a href="mailto:{{ site.grievance_officer_email }}">{{ site.grievance_officer_email }}</a></p>
+      {% else %}
+        <p>A grievance officer has not been named yet. Use the <a href="{% url 'enquiries:data_request' %}">privacy request form</a>.</p>
+      {% endif %}
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
