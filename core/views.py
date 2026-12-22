@@ -48,7 +48,7 @@ def home(request):
         "alternateName": "GCB",
         "slogan": "Live Your Dreams With Career",
         "url": settings.SITE_URL + "/",
-        "logo": settings.SITE_URL + "/static/img/logo.svg",
+        "logo": settings.SITE_URL + "/static/img/logo-mark.png",
     }
     return render(request, "core/home.html", {
         "services": Service.objects.filter(is_published=True),

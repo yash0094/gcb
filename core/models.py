@@ -11,7 +11,7 @@ class SiteSettings(models.Model):
     legal_name = models.CharField("registered legal name", max_length=200, blank=True)
     company_registration = models.CharField("company registration number", max_length=100, blank=True)
     contact_email = models.EmailField(blank=True)
-    phone = models.CharField(max_length=40, blank=True)
+    phone = models.CharField(max_length=80, blank=True, help_text="Separate several numbers with commas.")
     address = models.TextField(blank=True)
     office_hours = models.CharField(max_length=120, blank=True)
     linkedin_url = models.URLField(blank=True)
@@ -52,6 +52,10 @@ class SiteSettings(models.Model):
 
     def __str__(self):
         return "Site settings"
+
+    @property
+    def phone_numbers(self):
+        return [number.strip() for number in self.phone.split(",") if number.strip()]
 
     def save(self, *args, **kwargs):
         self.pk = 1

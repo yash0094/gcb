@@ -15,7 +15,7 @@
   <meta property="og:image" content="{{ site_url }}{% static 'img/og.png' %}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#101C32">
-  <link rel="icon" href="{% static 'img/logo.svg' %}" type="image/svg+xml">
+  <link rel="icon" href="{% static 'img/logo-mark.png' %}" type="image/png">
   <link rel="preload" href="{% static 'fonts/newsreader.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{% static 'css/site.css' %}">
   <script src="{% static 'js/site.js' %}"></script>
@@ -39,7 +39,7 @@
     </div>
     <div class="wrap bar">
       <a class="brand" href="{% url 'core:home' %}">
-        <img src="{% static 'img/logo.svg' %}" alt="" width="42" height="42">
+        <img src="{% static 'img/logo-mark.png' %}" alt="" width="42" height="42">
         <span>Global Career<br>Bureau</span>
       </a>
       <nav class="nav" id="primary-nav" aria-label="Main">
@@ -70,11 +70,10 @@
     <div class="wrap">
       <div class="footer__grid">
         <div>
-          <p class="footer__name">Global Career Bureau</p>
-          <p class="footer__tag">Live Your Dreams With Career</p>
+          <img class="footer__logo" src="{% static 'img/logo-full.png' %}" alt="Global Career Bureau" width="645" height="585">
           {% if site.address %}<p>{{ site.address|linebreaksbr }}</p>{% endif %}
           {% if site.contact_email %}<p><a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></p>{% endif %}
-          {% if site.phone %}<p><a href="tel:{{ site.phone }}">{{ site.phone }}</a></p>{% endif %}
+          {% for number in site.phone_numbers %}<p><a href="tel:{{ number }}">{{ number }}</a></p>{% endfor %}
           {% if site.linkedin_url %}<p><a href="{{ site.linkedin_url }}" rel="noopener">LinkedIn</a></p>{% endif %}
           {% if site.instagram_url %}<p><a href="{{ site.instagram_url }}" rel="noopener">Instagram</a></p>{% endif %}
         </div>

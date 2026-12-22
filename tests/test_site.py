@@ -599,3 +599,20 @@ class AdminTests(Base):
         self.assertEqual(Appointment.objects.count(), 1)
         call_command("purge_old_data", apply=True, stdout=io.StringIO())
         self.assertEqual(Appointment.objects.count(), 0)
+
+
+class ContactDetailsTests(Base):
+    def test_both_numbers_are_shown_and_callable(self):
+        for path in ("/", "/contact/"):
+            html = Client().get(path).content.decode()
+            for number in ("8722375898", "9035191643"):
+                self.assertIn(f'href="tel:{number}"', html, path)
+                self.assertIn(f">{number}</a>", html, path)
+
+    def test_phone_numbers_split_on_commas(self):
+        from core.models import SiteSettings
+
+        site = SiteSettings(phone=" 8722375898 , ,9035191643 ")
+        self.assertEqual(site.phone_numbers, ["8722375898", "9035191643"])
+        self.assertEqual(SiteSettings(phone="").phone_numbers, [])
+

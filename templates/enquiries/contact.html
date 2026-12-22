@@ -8,10 +8,10 @@
   <h2>Contact details</h2>
   <ul class="rows">
     {% if site.contact_email %}<li>Email: <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></li>{% endif %}
-    {% if site.phone %}<li>Phone: <a href="tel:{{ site.phone }}">{{ site.phone }}</a></li>{% endif %}
+    {% for number in site.phone_numbers %}<li>Phone: <a href="tel:{{ number }}">{{ number }}</a></li>{% endfor %}
     {% if site.address %}<li>{{ site.address|linebreaksbr }}</li>{% endif %}
     {% if site.office_hours %}<li>Hours: {{ site.office_hours }}</li>{% endif %}
-    {% if not site.contact_email and not site.phone and not site.address %}<li>Direct contact details have not been published yet. Please use this form.</li>{% endif %}
+    {% if not site.contact_email and not site.phone_numbers and not site.address %}<li>Direct contact details have not been published yet. Please use this form.</li>{% endif %}
   </ul>
   <p><a href="{% url 'enquiries:book' %}">Book a consultation</a><br><a href="{% url 'enquiries:employer' %}">Hiring enquiry</a><br><a href="{% url 'enquiries:data_request' %}">Privacy request or complaint</a></p>
 {% endblock %}
